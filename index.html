@@ -119,6 +119,44 @@
             gap: 50px;
         }
 
+        .home-banner {
+            width: min(1100px,92%);
+            min-height: 190px;
+            margin: 22px auto 0;
+            padding: 30px clamp(24px,5vw,58px);
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(194,181,253,.28);
+            border-radius: 24px;
+            background:
+                linear-gradient(90deg,rgba(11,16,34,.96) 0%,rgba(11,16,34,.83) 48%,rgba(11,16,34,.24) 100%),
+                url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1800&auto=format&fit=crop&q=85") center 48%/cover;
+            box-shadow: 0 24px 70px rgba(0,0,0,.24);
+        }
+
+        .home-banner-copy {
+            max-width: 560px;
+        }
+
+        .home-banner-copy span {
+            color: #67e8f9;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+        }
+
+        .home-banner-copy h2 {
+            margin-top: 10px;
+            font-size: clamp(1.6rem,3.8vw,2.5rem);
+            letter-spacing: -.04em;
+        }
+
+        .home-banner-copy p {
+            margin-top: 7px;
+            color: #c4cce0;
+            font-size: .9rem;
+        }
+
         .eyebrow {
             display: inline-flex;
             align-items: center;
@@ -444,6 +482,11 @@
         /* RESPONSIVE DESIGN */
 
         @media(max-width:850px) {
+            .home-banner {
+                min-height: 170px;
+                background-position: center;
+            }
+
             .hero {
                 grid-template-columns: 1fr;
                 padding-top: 55px;
@@ -581,6 +624,14 @@
         </nav>
 
     </header>
+
+    <section class="home-banner" aria-label="A computer workspace representing learning and creativity">
+        <div class="home-banner-copy">
+            <span>LEARN · BUILD · IMAGINE</span>
+            <h2>Technology opens new possibilities.</h2>
+            <p>Curiosity is where every great idea begins.</p>
+        </div>
+    </section>
 
     <main>
 
