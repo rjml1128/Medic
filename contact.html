@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | My Computing Journey</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1022;
+            --panel: #131b34;
+            --panel-light: #192442;
+            --text: #f5f7ff;
+            --muted: #aab4cf;
+            --purple: #a78bfa;
+            --cyan: #67e8f9;
+            --border: rgba(177, 194, 255, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.16), transparent 30%),
+                radial-gradient(circle at 90% 30%, rgba(34, 211, 238, 0.10), transparent 28%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            text-align: center;
+            padding: 85px 20px 65px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--cyan);
+            background: rgba(103, 232, 249, 0.08);
+            border: 1px solid rgba(103, 232, 249, 0.2);
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 7vw, 68px);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffffff, var(--purple), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px 20px;
+            margin: 0 auto 55px;
+            width: fit-content;
+            max-width: 92%;
+            background: rgba(19, 27, 52, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+        }
+
+        nav a {
+            color: var(--muted);
+            padding: 10px 19px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text);
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(103, 232, 249, 0.13));
+        }
+
+        main {
+            width: min(1050px, 90%);
+            margin: 0 auto 80px;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        .intro h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: var(--muted);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .content-box {
+            background: linear-gradient(145deg, rgba(25, 36, 66, 0.95), rgba(19, 27, 52, 0.95));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: 0.3s ease;
+        }
+
+        .content-box:hover {
+            border-color: rgba(167, 139, 250, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .content-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .content-box > p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            background: rgba(11, 16, 34, 0.75);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #7885a5;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button {
+            border: none;
+            border-radius: 30px;
+            padding: 14px 25px;
+            background: linear-gradient(135deg, var(--purple), #7c6cf2, var(--cyan));
+            color: #10152a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(103, 232, 249, 0.18);
+        }
+
+        .resource-card {
+            margin-bottom: 18px;
+            padding: 18px;
+            background: rgba(11, 16, 34, 0.45);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: rgba(103, 232, 249, 0.4);
+            background: rgba(103, 232, 249, 0.05);
+        }
+
+        .resource-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            margin-bottom: 5px;
+            color: var(--cyan);
+        }
+
+        .resource-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .resource-card a {
+            color: var(--purple);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .resource-card a:hover {
+            color: var(--cyan);
+        }
+
+        .explore-box {
+            margin-top: 25px;
+        }
+
+        .explore-links {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .explore-links a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            background: rgba(11, 16, 34, 0.35);
+            transition: 0.3s ease;
+        }
+
+        .explore-links a:hover {
+            color: var(--cyan);
+            border-color: var(--cyan);
+            transform: translateX(4px);
+        }
+
+        .arrow {
+            color: var(--purple);
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 1px solid var(--border);
+            background: rgba(11, 16, 34, 0.65);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        @media (max-width: 850px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .side-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .explore-box {
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 65px 15px 45px;
+            }
+
+            nav {
+                border-radius: 20px;
+                gap: 3px;
+            }
+
+            nav a {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            main {
+                width: 92%;
+            }
+
+            .content-box {
+                padding: 23px 20px;
+            }
+
+            .side-content {
+                grid-template-columns: 1fr;
+            }
+
+            .intro h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span class="eyebrow">Get in Touch</span>
+        <h1>Contact Me</h1>
+        <p>Let's Connect and Learn Together</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="topics.html">Computing Topics</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <main>
+
+        <section class="intro">
+            <h2>I'd Love to Hear From You</h2>
+            <p>
+                Have questions, suggestions, or ideas about computing and technology?
+                Feel free to send me a message or explore these helpful learning resources.
+            </p>
+        </section>
+
+        <div class="contact-layout">
+
+            <section class="content-box">
+                <h2>✉️ Send Me a Message</h2>
+
+                <p>
+                    Fill out the form below to share your thoughts,
+                    questions, or suggestions.
+                </p>
+
+                <form action="#" method="get">
+
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">Submit Message →</button>
+
+                </form>
+            </section>
+
+            <div class="side-content">
+
+                <section class="content-box">
+                    <h2>🌐 Learning Resources</h2>
+
+                    <p>
+                        Explore these reliable websites to improve your
+                        computer and web development skills.
+                    </p>
+
+                    <div class="resource-card">
+                        <h3>W3Schools</h3>
+                        <p>Learn HTML, CSS, JavaScript, and other programming languages.</p>
+                        <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">
+                            Visit W3Schools ↗
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>MDN Web Docs</h3>
+                        <p>Explore web development guides, tutorials, and documentation.</p>
+                        <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+                            Visit MDN Web Docs ↗
+                        </a>
+                    </div>
+                </section>
+
+                <section class="content-box explore-box">
+                    <h2>🧭 Explore My Website</h2>
+
+                    <p>
+                        Continue exploring my computing journey through these pages.
+                    </p>
+
+                    <div class="explore-links">
+                        <a href="index.html">
+                            Go to Home Page <span class="arrow">→</span>
+                        </a>
+
+                        <a href="about.html">
+                            Go to About Me <span class="arrow">→</span>
+                        </a>
+
+                        <a href="topics.html">
+                            Go to Computing Topics <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Created by: <strong>PRECILLA MEDIC L</strong></p>
+        <p>Section: BSCS 1D</p>
+        <p>© 2026 My Computing Journey. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,986 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1022">
+    <title>About Me | My Computing Journey</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1022;
+            --panel: #131b34;
+            --text: #f5f7ff;
+            --muted: #aab4cf;
+            --purple: #a78bfa;
+            --cyan: #67e8f9;
+            --line: rgba(177,194,255,.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text);
+            background:
+                radial-gradient(circle at 12% 12%, rgba(107,78,210,.18), transparent 30%),
+                radial-gradient(circle at 90% 42%, rgba(27,167,202,.13), transparent 28%),
+                linear-gradient(145deg,#0b1022,#10162c 60%,#0b1022);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        h1, h2, h3 {
+            font-family: "Space Grotesk", sans-serif;
+            line-height: 1.15;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg,#c4b5fd,#67e8f9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .09em;
+            white-space: nowrap;
+        }
+
+        .brand b {
+            color: #c4b5fd;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            color: #10152d;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg,var(--cyan),var(--purple));
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        nav a {
+            color: var(--muted);
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: .88rem;
+            transition: .25s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: white;
+            background: rgba(167,139,250,.13);
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1200px;
+            min-height: 390px;
+            margin: auto;
+            padding: 75px 5%;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #b9a7ff;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .17em;
+        }
+
+        .eyebrow i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 13px var(--cyan);
+        }
+
+        .hero h1 {
+            margin: 20px 0;
+            font-size: clamp(3rem,6vw,5rem);
+            letter-spacing: -.065em;
+        }
+
+        .hero-copy p {
+            max-width: 490px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 300px;
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-visual img {
+            position: relative;
+            z-index: 1;
+            width: min(100%,420px);
+            height: 290px;
+            object-fit: cover;
+            padding: 9px;
+            border: 1px solid rgba(194,181,253,.3);
+            border-radius: 25px;
+            background: rgba(255,255,255,.06);
+            box-shadow: 0 30px 90px #0006;
+            transform: rotate(2deg);
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(167,139,250,.25);
+            border-radius: 50%;
+        }
+
+        .orbit-a {
+            width: 370px;
+            height: 370px;
+        }
+
+        .orbit-b {
+            width: 420px;
+            height: 420px;
+            border-style: dashed;
+            opacity: .55;
+        }
+
+        .float-label {
+            position: absolute;
+            z-index: 2;
+            padding: 12px 16px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(19,27,52,.95);
+            box-shadow: 0 15px 35px #0004;
+            font-size: .76rem;
+        }
+
+        .label-top {
+            top: 10px;
+            right: 0;
+            color: #c4b5fd;
+        }
+
+        .label-bottom {
+            bottom: 8px;
+            left: 0;
+            color: var(--cyan);
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            max-width: 1120px;
+            margin: auto;
+            padding: 65px 5%;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            margin: 12px 0;
+            font-size: clamp(2rem,4vw,3rem);
+            letter-spacing: -.045em;
+        }
+
+        .section-heading p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        /* ABOUT ME */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .glass-panel {
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: linear-gradient(145deg,#ffffff0e,#ffffff05);
+            transition: .25s;
+        }
+
+        .glass-panel:hover {
+            border-color: #a78bfa66;
+            background: #ffffff10;
+        }
+
+        .panel-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            background: #a78bfa1f;
+            font-size: 1.5rem;
+        }
+
+        .glass-panel h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .glass-panel p {
+            color: var(--muted);
+            font-size: .9rem;
+            margin-bottom: 12px;
+        }
+
+        .glass-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* CAREER */
+
+        .career-layout {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .career-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+        }
+
+        .career-image p {
+            margin-top: 10px;
+            color: #9da9c6;
+            font-size: .65rem;
+            letter-spacing: .14em;
+        }
+
+        .career-content {
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: #141d37b8;
+        }
+
+        .career-content h3 {
+            margin: 15px 0;
+            font-size: 2rem;
+        }
+
+        .career-content p {
+            margin-bottom: 13px;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .career-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid #a78bfa55;
+            border-radius: 30px;
+            color: #c4b5fd;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+        }
+
+        .career-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .career-details span {
+            padding: 7px 12px;
+            border-radius: 9px;
+            color: var(--cyan);
+            background: #67e8f912;
+            font-size: .75rem;
+        }
+
+        /* SKILLS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 14px;
+        }
+
+        .skill-card {
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: linear-gradient(145deg,#ffffff0e,#ffffff05);
+            transition: .25s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #67e8f977;
+        }
+
+        .skill-card > span {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
+        /* GOALS */
+
+        .goals-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .goal-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: #141d37b8;
+            transition: .25s;
+        }
+
+        .goal-card:hover {
+            transform: translateX(5px);
+            border-color: #a78bfa77;
+        }
+
+        .goal-number {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            color: #10152d;
+            background: linear-gradient(135deg,#c4b5fd,#67e8f9);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .goal-card h3 {
+            margin-bottom: 4px;
+            font-size: 1.1rem;
+        }
+
+        .goal-card p {
+            color: var(--muted);
+            font-size: .84rem;
+        }
+
+        /* CLOSING */
+
+        .closing {
+            max-width: 1020px;
+            margin: 40px auto 75px;
+            padding: 65px 7%;
+            text-align: center;
+            border: 1px solid #a78bfa38;
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 50% 0%,#7660bb35,transparent 60%),
+                linear-gradient(135deg,#18213d,#10172d);
+        }
+
+        .closing h2 {
+            margin: 15px 0;
+            font-size: clamp(2.5rem,5vw,4rem);
+            letter-spacing: -.06em;
+        }
+
+        .closing p {
+            color: var(--muted);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 22px;
+            margin-top: 18px;
+            padding: 13px 20px;
+            border-radius: 12px;
+            color: #11162c;
+            font-weight: 700;
+            background: linear-gradient(110deg,#c4b5fd,#67e8f9);
+            transition: .25s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 35px rgba(167,139,250,.24);
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            max-width: 1120px;
+            margin: auto;
+            padding: 28px 5% 35px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .student {
+            display: grid;
+            text-align: center;
+            font-size: .75rem;
+        }
+
+        .student span {
+            color: var(--muted);
+            font-size: .7rem;
+        }
+
+        .site-footer > p {
+            color: #8490ae;
+            font-size: .7rem;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .career-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .site-footer {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width:600px) {
+            .site-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+
+            nav a {
+                white-space: nowrap;
+                padding: 8px 11px;
+                font-size: .8rem;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .hero h1 {
+                font-size: 3.1rem;
+            }
+
+            .hero-visual {
+                min-height: 290px;
+            }
+
+            .hero-visual img {
+                height: 240px;
+            }
+
+            .orbit-a {
+                width: 310px;
+                height: 310px;
+            }
+
+            .orbit-b {
+                width: 350px;
+                height: 350px;
+            }
+
+            .section {
+                padding-top: 52px;
+                padding-bottom: 55px;
+            }
+
+            .about-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .goal-card {
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .closing {
+                margin: 25px 5% 55px;
+                padding: 48px 20px;
+            }
+
+            .site-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .student {
+                text-align: left;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">✦</span>
+            <span>MY <b>COMPUTING JOURNEY</b></span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a class="active" href="about.html">About Me</a>
+            <a href="topics.html">Computing Topics</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    <i></i> GET TO KNOW ME
+                </span>
+
+                <h1>
+                    Hello, I'm<br>
+                    <span class="gradient-text">Medic Precilla.</span>
+                </h1>
+
+                <p>
+                    A college student exploring the world of computers,
+                    technology, and programming. This is a little
+                    introduction to who I am and what I hope to achieve.
+                </p>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="orbit orbit-a"></div>
+                <div class="orbit orbit-b"></div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&auto=format&fit=crop&q=85"
+                    alt="Student learning and working with technology"
+                >
+
+                <div class="float-label label-top">
+                    ✦ &nbsp; Student · Learner · Creator
+                </div>
+
+                <div class="float-label label-bottom">
+                    💻 &nbsp; Always learning something new
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WHO AM I -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="eyebrow">
+                    <i></i> MY INTRODUCTION
+                </span>
+
+                <h2>
+                    A little <span class="gradient-text">about me.</span>
+                </h2>
+
+                <p>
+                    Every journey starts with curiosity.
+                    Here's a little more about mine.
+                </p>
+            </div>
+
+            <div class="about-grid">
+
+                <article class="glass-panel">
+
+                    <span class="panel-icon">👩‍💻</span>
+
+                    <h3>Who Am I?</h3>
+
+                    <p>
+                        Hello! My name is MEDIC PRECILLA. I am a college
+                        student who is interested in learning about
+                        computers, technology, and programming.
+                    </p>
+
+                    <p>
+                        I believe that learning technology can help me
+                        improve my skills and prepare for my future career.
+                        I am still learning, but I am willing to practice
+                        and improve every day.
+                    </p>
+
+                </article>
+
+                <article class="glass-panel">
+
+                    <span class="panel-icon">✨</span>
+
+                    <h3>My Learning Mindset</h3>
+
+                    <p>
+                        I believe that learning takes patience,
+                        practice, and determination. Every new lesson
+                        gives me an opportunity to understand something
+                        different.
+                    </p>
+
+                    <p>
+                        My goal is to keep developing my knowledge,
+                        become more confident with technology, and
+                        use what I learn to create useful things.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CAREER PATH -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="eyebrow">
+                    <i></i> MY FUTURE AMBITION
+                </span>
+
+                <h2>
+                    The career I want to <span class="gradient-text">pursue.</span>
+                </h2>
+
+                <p>
+                    I have a goal in mind, and I am excited to learn
+                    the skills that will help me achieve it.
+                </p>
+            </div>
+
+            <div class="career-layout">
+
+                <div class="career-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1100&auto=format&fit=crop&q=85"
+                        alt="Laptop showing a programming workspace"
+                    >
+
+                    <p>CREATING IDEAS THROUGH CODE</p>
+
+                </div>
+
+                <article class="career-content">
+
+                    <span class="career-tag">MY CHOSEN IT CAREER</span>
+
+                    <h3>
+                        <span class="gradient-text">Web Developer</span>
+                    </h3>
+
+                    <p>
+                        My chosen career path is to become a Web Developer.
+                        I want to learn how to create websites using HTML,
+                        CSS, and other programming languages.
+                    </p>
+
+                    <p>
+                        I am interested in designing useful and attractive
+                        websites that people can easily access and use.
+                    </p>
+
+                    <div class="career-details">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Programming</span>
+                        <span>Web Design</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="eyebrow">
+                    <i></i> MY DEVELOPMENT
+                </span>
+
+                <h2>
+                    Skills I Want to <span class="gradient-text">Learn.</span>
+                </h2>
+
+                <p>
+                    These are the skills I want to develop as I continue
+                    my journey in computing and Information Technology.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+
+                <article class="skill-card">
+                    <span>🌐</span>
+                    <h3>HTML and CSS</h3>
+                    <p>Learning to structure and style attractive websites.</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>☕</span>
+                    <h3>Java Programming</h3>
+                    <p>Understanding programming concepts and writing code.</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>🎨</span>
+                    <h3>Web Design</h3>
+                    <p>Creating useful, organized, and appealing website layouts.</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>🧩</span>
+                    <h3>Problem Solving</h3>
+                    <p>Developing logical thinking and finding solutions.</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>🔧</span>
+                    <h3>Computer Troubleshooting</h3>
+                    <p>Learning how to identify and fix computer problems.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PERSONAL GOALS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="eyebrow">
+                    <i></i> MY ROADMAP
+                </span>
+
+                <h2>
+                    My Three Personal <span class="gradient-text">Goals.</span>
+                </h2>
+
+                <p>
+                    These are the goals that motivate me to keep
+                    studying, practicing, and improving.
+                </p>
+            </div>
+
+            <div class="goals-list">
+
+                <article class="goal-card">
+
+                    <span class="goal-number">01</span>
+
+                    <div>
+                        <h3>Finish My Studies</h3>
+                        <p>
+                            Finish my studies and graduate from college.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="goal-card">
+
+                    <span class="goal-number">02</span>
+
+                    <div>
+                        <h3>Improve My Technical Skills</h3>
+                        <p>
+                            Improve my programming and computer skills.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="goal-card">
+
+                    <span class="goal-number">03</span>
+
+                    <div>
+                        <h3>Build My Future Career</h3>
+                        <p>
+                            Become a successful IT professional in the future.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CLOSING -->
+        <section class="closing">
+
+            <span class="eyebrow">
+                EVERY STEP COUNTS
+            </span>
+
+            <h2>
+                Dream big.<br>
+                <span class="gradient-text">Keep growing.</span>
+            </h2>
+
+            <p>
+                I may still be learning, but every step brings me
+                closer to the future I want to build.
+            </p>
+
+            <a class="button" href="topics.html">
+                Explore My Computing Lessons <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">✦</span>
+            <span>MY <b>COMPUTING JOURNEY</b></span>
+        </a>
+
+        <div class="student">
+            <b>PRECILLA MEDIC L</b>
+            <span>BSCS 1D</span>
+        </div>
+
+        <p>
+            © 2026 My Computing Journey · Made with curiosity.
+        </p>
+
+    </footer>
+
+</body>
+</html>

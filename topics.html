@@ -1,0 +1,1604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1022">
+  <title>Computing Topics | My Computing Journey</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1022;
+      --panel: #131b34;
+      --text: #f5f7ff;
+      --muted: #aab4cf;
+      --purple: #a78bfa;
+      --cyan: #67e8f9;
+      --line: rgba(177,194,255,.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(107,78,210,.18), transparent 30%),
+        radial-gradient(circle at 90% 42%, rgba(27,167,202,.13), transparent 28%),
+        linear-gradient(145deg,#0b1022,#10162c 60%,#0b1022);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      max-width: 1200px;
+      margin: auto;
+      padding: 22px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 .78rem "Space Grotesk",sans-serif;
+      letter-spacing: .09em;
+      white-space: nowrap;
+    }
+
+    .brand b { color: #c4b5fd; }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      color: #10152d;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg,var(--cyan),var(--purple));
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 30px;
+      font-size: .88rem;
+      transition: .25s;
+    }
+
+    nav a:hover, nav a.active {
+      color: white;
+      background: rgba(167,139,250,.13);
+    }
+
+    .hero {
+      max-width: 1200px;
+      min-height: 570px;
+      margin: auto;
+      padding: 75px 5% 90px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #b9a7ff;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+    }
+
+    .eyebrow i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 13px var(--cyan);
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk",sans-serif;
+      line-height: 1.12;
+    }
+
+    .hero h1 {
+      margin: 22px 0;
+      font-size: clamp(3.2rem,6.3vw,5.8rem);
+      letter-spacing: -.065em;
+    }
+
+    .hero h1 span,
+    .section-title h2 em,
+    .closing h2 em {
+      background: linear-gradient(100deg,#c4b5fd,#67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: normal;
+    }
+
+    .hero-copy > p {
+      max-width: 490px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 18px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      color: #11162c;
+      font-weight: 700;
+      background: linear-gradient(110deg,#c4b5fd,#67e8f9);
+      box-shadow: 0 10px 30px rgba(103,232,249,.12);
+      transition: .25s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(167,139,250,.24);
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 48px;
+    }
+
+    .hero-stats div {
+      display: grid;
+      gap: 1px;
+    }
+
+    .hero-stats b {
+      font: 700 1.35rem "Space Grotesk";
+    }
+
+    .hero-stats small {
+      color: #8290b1;
+      font-size: .58rem;
+      letter-spacing: .12em;
+    }
+
+    .hero-stats > span {
+      height: 30px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-visual > img {
+      position: relative;
+      z-index: 1;
+      width: min(100%,440px);
+      height: 350px;
+      object-fit: cover;
+      padding: 10px;
+      border: 1px solid rgba(194,181,253,.3);
+      border-radius: 28px;
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 30px 90px #0006;
+      transform: rotate(2deg);
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(167,139,250,.25);
+      border-radius: 50%;
+    }
+
+    .orbit-a { width: 470px; height: 470px; }
+
+    .orbit-b {
+      width: 530px;
+      height: 530px;
+      border-style: dashed;
+      opacity: .55;
+    }
+
+    .float-label {
+      position: absolute;
+      z-index: 2;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(19,27,52,.92);
+      box-shadow: 0 15px 35px #0004;
+      backdrop-filter: blur(12px);
+      font-size: .76rem;
+    }
+
+    .label-top {
+      top: 34px;
+      right: -5px;
+      color: #c4b5fd;
+    }
+
+    .label-bottom {
+      bottom: 23px;
+      left: -22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .label-bottom > span {
+      font-size: 1.5rem;
+      color: var(--cyan);
+    }
+
+    .label-bottom b,
+    .label-bottom small { display: block; }
+
+    .label-bottom small {
+      color: var(--muted);
+      font-size: .68rem;
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 68px 5%;
+      border-top: 1px solid var(--line);
+    }
+
+    .overview {
+      padding-top: 45px;
+      padding-bottom: 85px;
+      border: 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      margin: 10px 0 0;
+      font-size: clamp(2rem,4vw,3rem);
+      letter-spacing: -.045em;
+    }
+
+    .section-title > p {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+    }
+
+    .lesson-card {
+      position: relative;
+      min-height: 220px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: linear-gradient(145deg,#ffffff0e,#ffffff05);
+      transition: .28s;
+    }
+
+    .lesson-card:after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      right: -60px;
+      bottom: -70px;
+      border-radius: 50%;
+      background: var(--glow);
+      filter: blur(3px);
+      opacity: .13;
+      transition: .3s;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--glow);
+      background: #ffffff12;
+    }
+
+    .lesson-card:hover:after {
+      opacity: .32;
+      transform: scale(1.3);
+    }
+
+    .violet { --glow: #a78bfa; }
+    .blue { --glow: #60a5fa; }
+    .cyan { --glow: #67e8f9; }
+    .pink { --glow: #f0abfc; }
+    .orange { --glow: #fdba74; }
+    .green { --glow: #86efac; }
+
+    .lesson-card > small,
+    .process-card > small {
+      color: var(--glow,#a78bfa);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .lesson-icon {
+      display: block;
+      margin: 18px 0 10px;
+      font-size: 1.7rem;
+    }
+
+    .lesson-card h3 {
+      margin: 0 0 7px;
+      font-size: 1.13rem;
+    }
+
+    .lesson-card p {
+      max-width: 260px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      color: var(--muted);
+    }
+
+    .lesson-heading {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .lesson-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border: 1px solid #a78bfa47;
+      border-radius: 30px;
+      color: #c4b5fd;
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+    .heading-emoji {
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    .lesson-heading h2 {
+      margin: 15px 0 8px;
+      font-size: clamp(2rem,4vw,3rem);
+      letter-spacing: -.05em;
+    }
+
+    .lesson-heading > p,
+    .intro-text { color: var(--muted); }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .glass-panel {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #141d37b8;
+    }
+
+    .glass-panel p { color: var(--muted); }
+
+    .glass-panel h3 {
+      margin: 24px 0 14px;
+      font-size: 1.1rem;
+    }
+
+    .glass-panel h3:first-child { margin-top: 0; }
+
+    .icon-list {
+      display: grid;
+      gap: 13px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .icon-list li {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .icon-list li > span {
+      display: grid;
+      place-items: center;
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: #a78bfa1f;
+      font-size: 1.15rem;
+    }
+
+    .icon-list b,
+    .icon-list small { display: block; }
+
+    .icon-list b { font-size: .88rem; }
+
+    .icon-list small {
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .intro-text { max-width: 800px; }
+
+    .subheading {
+      margin: 30px 0 14px;
+      font-size: 1.1rem;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+    }
+
+    .process-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #141d37b8;
+    }
+
+    .process-card > span {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 1.65rem;
+    }
+
+    .process-card h3 {
+      margin: 8px 0;
+      font-size: 1.08rem;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-top: 18px;
+      padding: 19px 22px;
+      border: 1px solid #a78bfa3d;
+      border-radius: 16px;
+      background: linear-gradient(100deg,#a78bfa16,#67e8f90a);
+    }
+
+    .highlight > span {
+      color: var(--cyan);
+      font-size: 1.35rem;
+    }
+
+    .highlight p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .highlight b { color: var(--text); }
+
+    .history-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .history-photo {
+      position: sticky;
+      top: 25px;
+    }
+
+    .history-photo img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+    }
+
+    .history-photo > span {
+      display: block;
+      margin-top: 12px;
+      color: #9da9c6;
+      font-size: .62rem;
+      letter-spacing: .15em;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 12px;
+      width: 1px;
+      background: linear-gradient(var(--purple),var(--cyan));
+    }
+
+    .timeline article {
+      position: relative;
+      padding: 0 0 25px 10px;
+    }
+
+    .timeline article:before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 0 0 12px #67e8f955;
+    }
+
+    .timeline small {
+      color: #a99afa;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+    .timeline h3 {
+      margin: 5px 0;
+      font-size: 1.08rem;
+    }
+
+    .timeline p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .hardware-banner {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+    }
+
+    .hardware-banner:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,#0b1022ed,#0b102270 65%,#0b102222);
+    }
+
+    .hardware-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hardware-banner > div {
+      position: absolute;
+      z-index: 1;
+      left: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 370px;
+    }
+
+    .hardware-banner small {
+      color: #c4b5fd;
+      font-weight: 700;
+      letter-spacing: .14em;
+      font-size: .65rem;
+    }
+
+    .hardware-banner h3 {
+      font-size: 2rem;
+      margin: 10px 0;
+    }
+
+    .hardware-banner p {
+      color: #d2d9ec;
+      margin: 0;
+    }
+
+    .hardware-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .hardware-grid article {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #141d37a8;
+      transition: .25s;
+    }
+
+    .hardware-grid article:hover {
+      transform: translateY(-4px);
+      border-color: #67e8f966;
+    }
+
+    .hardware-grid article > span { font-size: 1.5rem; }
+
+    .hardware-grid h3 {
+      margin: 10px 0 5px;
+      font-size: 1rem;
+    }
+
+    .hardware-grid p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+    }
+
+    .security-card {
+      position: relative;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg,#18223e,#11182e);
+    }
+
+    .security-card > small {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      color: #8793b1;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .security-card > span {
+      display: block;
+      margin: 12px 0 18px;
+      font-size: 2rem;
+    }
+
+    .security-card h3 { font-size: 1.15rem; }
+
+    .security-card p {
+      min-height: 76px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .security-card > b {
+      color: #a99afa;
+      font-size: .6rem;
+      letter-spacing: .12em;
+    }
+
+    .internet-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .internet-copy > p { color: var(--muted); }
+
+    .internet-uses {
+      display: grid;
+      gap: 10px;
+    }
+
+    .internet-uses article {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #141d37a8;
+    }
+
+    .internet-uses article > span {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #67e8f918;
+      font-size: 1.2rem;
+    }
+
+    .internet-uses h3 {
+      margin: 0 0 3px;
+      font-size: .94rem;
+    }
+
+    .internet-uses p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .network-art {
+      position: relative;
+      height: 260px;
+      margin-top: 15px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: radial-gradient(circle,#28345a,#121a33 65%);
+    }
+
+    .network-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      display: grid;
+      place-items: center;
+      width: 75px;
+      height: 75px;
+      border: 1px solid #67e8f977;
+      border-radius: 50%;
+      color: var(--cyan);
+      font-size: 2.4rem;
+      box-shadow: 0 0 35px #67e8f922;
+    }
+
+    .node {
+      position: absolute;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #a78bfa77;
+      border-radius: 13px;
+      background: #1b2647;
+      color: #d8ccff;
+      font-style: normal;
+    }
+
+    .node-a { left: 17%; top: 22%; }
+    .node-b { right: 17%; top: 20%; }
+    .node-c { left: 18%; bottom: 18%; }
+    .node-d { right: 17%; bottom: 17%; }
+
+    .network-line {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38%;
+      height: 1px;
+      background: linear-gradient(90deg,#67e8f9,#a78bfa);
+      transform-origin: left;
+    }
+
+    .line-a { transform: rotate(205deg); }
+    .line-b { transform: rotate(335deg); }
+    .line-c { transform: rotate(145deg); }
+    .line-d { transform: rotate(25deg); }
+
+    .closing {
+      max-width: 1020px;
+      margin: 40px auto 75px;
+      padding: 65px 7%;
+      text-align: center;
+      border: 1px solid #a78bfa38;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 0%,#7660bb35,transparent 60%),
+        linear-gradient(135deg,#18213d,#10172d);
+    }
+
+    .closing h2 {
+      margin: 15px 0;
+      font-size: clamp(2.5rem,5vw,4.3rem);
+      letter-spacing: -.06em;
+    }
+
+    .closing p { color: var(--muted); }
+
+    .site-footer {
+      max-width: 1120px;
+      margin: auto;
+      padding: 28px 5% 35px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .student {
+      display: grid;
+      text-align: center;
+      font-size: .75rem;
+    }
+
+    .student span {
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
+    .site-footer > p {
+      margin: 0;
+      color: #8490ae;
+      font-size: .7rem;
+    }
+
+    @media(max-width:850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+        gap: 35px;
+      }
+
+      .hero-visual { min-height: 350px; }
+
+      .section-title {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .lesson-grid { grid-template-columns: repeat(2,1fr); }
+      .process-grid { grid-template-columns: repeat(2,1fr); }
+      .hardware-grid { grid-template-columns: repeat(2,1fr); }
+
+      .history-layout,
+      .internet-layout { grid-template-columns: 1fr; }
+
+      .history-photo { position: static; }
+      .history-photo img { height: 300px; }
+      .network-art { max-width: 450px; }
+      .site-footer { flex-wrap: wrap; }
+    }
+
+    @media(max-width:600px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      nav a {
+        white-space: nowrap;
+        padding: 8px 11px;
+        font-size: .8rem;
+      }
+
+      .hero { padding-top: 40px; }
+      .hero h1 { font-size: 3.15rem; }
+      .hero-visual { min-height: 300px; }
+      .hero-visual > img { height: 260px; }
+      .orbit-a { width: 320px; height: 320px; }
+      .orbit-b { width: 350px; height: 350px; }
+      .label-top { right: 0; top: 12px; }
+      .label-bottom { left: 0; bottom: 8px; }
+      .hero-stats { gap: 12px; }
+      .hero-stats small { font-size: .48rem; }
+
+      .section {
+        padding-top: 52px;
+        padding-bottom: 55px;
+      }
+
+      .lesson-grid,
+      .two-column,
+      .security-grid { grid-template-columns: 1fr; }
+
+      .lesson-card { min-height: 190px; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .hardware-grid { grid-template-columns: 1fr 1fr; }
+      .hardware-banner { height: 230px; }
+
+      .hardware-banner > div {
+        left: 20px;
+        right: 20px;
+      }
+
+      .hardware-banner h3 { font-size: 1.55rem; }
+      .security-card p { min-height: 0; }
+
+      .closing {
+        margin: 25px 5% 55px;
+        padding: 48px 20px;
+      }
+
+      .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .student { text-align: left; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *:before, *:after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✦</span>
+      <span>MY <b>COMPUTING JOURNEY</b></span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a class="active" href="topics.html">Computing Topics</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> MY LEARNING PORTFOLIO · 2026</span>
+
+        <h1>Explore the world<br>of <span>computing.</span></h1>
+
+        <p>
+          A collection of the ideas, discoveries, and digital skills
+          I learned from Lessons 1 to 6.
+        </p>
+
+        <a class="button" href="#lesson-overview">
+          Explore my lessons <span>↘</span>
+        </a>
+
+        <div class="hero-stats">
+          <div><b>06</b><small>LESSONS</small></div>
+          <span></span>
+          <div><b>01</b><small>LEARNING JOURNEY</small></div>
+          <span></span>
+          <div><b>∞</b><small>POSSIBILITIES</small></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+
+        <img
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1100&auto=format&fit=crop&q=85"
+          alt="Students collaborating around computers"
+        >
+
+        <div class="float-label label-top">
+          ⌘ &nbsp; Learn · Create · Explore
+        </div>
+
+        <div class="float-label label-bottom">
+          <span>✧</span>
+          <div>
+            <b>Curiosity starts here</b>
+            <small>Keep discovering</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON OVERVIEW -->
+    <section class="section overview" id="lesson-overview">
+      <div class="section-title">
+        <div>
+          <span class="eyebrow">THE BIG PICTURE</span>
+          <h2>Six lessons. <em>Endless ideas.</em></h2>
+        </div>
+
+        <p>
+          Take a quick look at the topics that shaped my
+          understanding of computing and technology.
+        </p>
+      </div>
+
+      <div class="lesson-grid">
+
+        <a class="lesson-card violet" href="#lesson-1">
+          <small>01 / CAREERS</small>
+          <span class="lesson-icon">💻</span>
+          <h3>Computing Careers</h3>
+          <p>Discover the people and professions behind technology.</p>
+          <b class="arrow">↗</b>
+        </a>
+
+        <a class="lesson-card blue" href="#lesson-2">
+          <small>02 / BASICS</small>
+          <span class="lesson-icon">⚙️</span>
+          <h3>Introduction to Computing</h3>
+          <p>Understand how computers process information.</p>
+          <b class="arrow">↗</b>
+        </a>
+
+        <a class="lesson-card cyan" href="#lesson-3">
+          <small>03 / HISTORY</small>
+          <span class="lesson-icon">🕰️</span>
+          <h3>History of Computing</h3>
+          <p>Trace the evolution of computers through time.</p>
+          <b class="arrow">↗</b>
+        </a>
+
+        <a class="lesson-card pink" href="#lesson-4">
+          <small>04 / HARDWARE</small>
+          <span class="lesson-icon">🖥️</span>
+          <h3>Computer Parts</h3>
+          <p>Meet the components that work together.</p>
+          <b class="arrow">↗</b>
+        </a>
+
+        <a class="lesson-card orange" href="#lesson-5">
+          <small>05 / SAFETY</small>
+          <span class="lesson-icon">🛡️</span>
+          <h3>Computer Security</h3>
+          <p>Learn how to protect devices and information.</p>
+          <b class="arrow">↗</b>
+        </a>
+
+        <a class="lesson-card green" href="#lesson-6">
+          <small>06 / CONNECTIVITY</small>
+          <span class="lesson-icon">🌐</span>
+          <h3>Internet &amp; Technology</h3>
+          <p>Explore how the internet connects our world.</p>
+          <b class="arrow">↗</b>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- LESSON 1 -->
+    <section class="section lesson-section" id="lesson-1">
+      <div class="lesson-heading">
+        <span class="lesson-tag">LESSON 01</span>
+        <span class="heading-emoji">💻</span>
+        <h2>Computing Careers</h2>
+        <p>
+          Technology is powered by people with different skills,
+          ideas, and areas of expertise.
+        </p>
+      </div>
+
+      <div class="two-column">
+
+        <article class="glass-panel">
+          <p>
+            Computing careers are jobs related to computers,
+            information technology, programming, and digital systems.
+            These careers help people and businesses use technology
+            to solve problems and improve their work.
+          </p>
+
+          <h3>Importance of Computing Careers</h3>
+
+          <p>
+            Computing careers are important because they help
+            organizations improve their services, protect information,
+            develop software, and create new technologies.
+          </p>
+        </article>
+
+        <article class="glass-panel">
+          <h3>Examples of Computing Careers</h3>
+
+          <ul class="icon-list">
+            <li>
+              <span>🌐</span>
+              <div>
+                <b>Web Developer</b>
+                <small>Creates and maintains websites.</small>
+              </div>
+            </li>
+
+            <li>
+              <span>🧩</span>
+              <div>
+                <b>Software Developer</b>
+                <small>Designs and develops computer applications.</small>
+              </div>
+            </li>
+
+            <li>
+              <span>🔧</span>
+              <div>
+                <b>Computer Technician</b>
+                <small>Repairs and maintains computers.</small>
+              </div>
+            </li>
+
+            <li>
+              <span>📡</span>
+              <div>
+                <b>Network Administrator</b>
+                <small>Manages computer networks and connections.</small>
+              </div>
+            </li>
+
+            <li>
+              <span>🎧</span>
+              <div>
+                <b>IT Support Specialist</b>
+                <small>Helps users solve computer and technology problems.</small>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LESSON 2 -->
+    <section class="section lesson-section" id="lesson-2">
+      <div class="lesson-heading">
+        <span class="lesson-tag">LESSON 02</span>
+        <span class="heading-emoji">⚙️</span>
+        <h2>Introduction to Computing</h2>
+        <p>
+          From entering data to saving results, computers help
+          turn information into something useful.
+        </p>
+      </div>
+
+      <p class="intro-text">
+        Computing is the process of using computers and other digital
+        devices to collect, process, store, and share information.
+        It helps people complete tasks more efficiently and solve
+        different problems.
+      </p>
+
+      <h3 class="subheading">The four basic functions of a computer</h3>
+
+      <div class="process-grid">
+
+        <article class="process-card">
+          <span>⌨️</span>
+          <small>01 · INPUT</small>
+          <h3>Input</h3>
+          <p>
+            Entering data into a computer using devices such as
+            a keyboard and mouse.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span>🧠</span>
+          <small>02 · PROCESSING</small>
+          <h3>Processing</h3>
+          <p>
+            The computer processes information using the
+            Central Processing Unit (CPU).
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span>🖥️</span>
+          <small>03 · OUTPUT</small>
+          <h3>Output</h3>
+          <p>
+            Showing processed information through devices such
+            as monitors and printers.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <span>💾</span>
+          <small>04 · STORAGE</small>
+          <h3>Storage</h3>
+          <p>Saving information and files for future use.</p>
+        </article>
+
+      </div>
+
+      <aside class="highlight">
+        <span>✦</span>
+        <p>
+          <b>Importance of Computing</b><br>
+          Computing plays an important role in everyday life.
+          It makes communication faster, helps students learn,
+          supports businesses, and provides access to information
+          through the internet.
+        </p>
+      </aside>
+    </section>
+
+    <!-- LESSON 3 -->
+    <section class="section lesson-section" id="lesson-3">
+      <div class="lesson-heading">
+        <span class="lesson-tag">LESSON 03</span>
+        <span class="heading-emoji">🕰️</span>
+        <h2>History of Computing</h2>
+        <p>
+          Computers have come a long way—from simple counting
+          tools to powerful modern devices.
+        </p>
+      </div>
+
+      <div class="history-layout">
+
+        <div class="history-photo">
+          <img
+            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1000&auto=format&fit=crop&q=85"
+            alt="Retro computers and vintage technology"
+          >
+          <span>FROM EARLY TOOLS TO MODERN MACHINES</span>
+        </div>
+
+        <div class="timeline">
+
+          <article>
+            <small>EARLY TOOL</small>
+            <h3>Abacus</h3>
+            <p>An early tool used for counting and mathematical calculations.</p>
+          </article>
+
+          <article>
+            <small>MECHANICAL ERA</small>
+            <h3>Mechanical Computers</h3>
+            <p>Machines were developed to perform calculations.</p>
+          </article>
+
+          <article>
+            <small>FIRST GENERATION</small>
+            <h3>Vacuum Tubes</h3>
+            <p>Early electronic computers used vacuum tubes.</p>
+          </article>
+
+          <article>
+            <small>SECOND GENERATION</small>
+            <h3>Transistors</h3>
+            <p>Transistors replaced vacuum tubes.</p>
+          </article>
+
+          <article>
+            <small>THIRD GENERATION</small>
+            <h3>Integrated Circuits</h3>
+            <p>Integrated circuits improved computer performance.</p>
+          </article>
+
+          <article>
+            <small>TODAY</small>
+            <h3>Modern Computers</h3>
+            <p>Computers became smaller, faster, and more powerful.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON 4 -->
+    <section class="section lesson-section" id="lesson-4">
+      <div class="lesson-heading">
+        <span class="lesson-tag">LESSON 04</span>
+        <span class="heading-emoji">🖥️</span>
+        <h2>Computer Parts</h2>
+        <p>
+          Every component has a role—and together,
+          they make a computer work.
+        </p>
+      </div>
+
+      <div class="hardware-banner">
+        <img
+          src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=1400&auto=format&fit=crop&q=85"
+          alt="Desktop computer setup with monitor and keyboard"
+        >
+
+        <div>
+          <small>INSIDE THE SETUP</small>
+          <h3>Hardware makes it happen.</h3>
+          <p>Explore the essential parts of a computer system.</p>
+        </div>
+      </div>
+
+      <div class="hardware-grid">
+
+        <article>
+          <span>🖥️</span>
+          <h3>Monitor</h3>
+          <p>Displays information and images.</p>
+        </article>
+
+        <article>
+          <span>⌨️</span>
+          <h3>Keyboard</h3>
+          <p>Used to type letters, numbers, and commands.</p>
+        </article>
+
+        <article>
+          <span>🖱️</span>
+          <h3>Mouse</h3>
+          <p>Used to move the pointer and select items.</p>
+        </article>
+
+        <article>
+          <span>🧰</span>
+          <h3>System Unit</h3>
+          <p>Contains important internal computer components.</p>
+        </article>
+
+        <article>
+          <span>🧠</span>
+          <h3>CPU</h3>
+          <p>Processes instructions and performs calculations.</p>
+        </article>
+
+        <article>
+          <span>⚡</span>
+          <h3>RAM</h3>
+          <p>Temporarily stores data while programs are running.</p>
+        </article>
+
+        <article>
+          <span>💾</span>
+          <h3>Storage</h3>
+          <p>Saves files, applications, and other information.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LESSON 5 -->
+    <section class="section lesson-section" id="lesson-5">
+      <div class="lesson-heading">
+        <span class="lesson-tag">LESSON 05</span>
+        <span class="heading-emoji">🛡️</span>
+        <h2>Computer Security</h2>
+        <p>
+          Smart digital habits help keep our devices, accounts,
+          and personal information safer.
+        </p>
+      </div>
+
+      <div class="security-grid">
+
+        <article class="security-card">
+          <small>01</small>
+          <span>🔐</span>
+          <h3>Use Strong Passwords</h3>
+          <p>
+            Create passwords that are difficult to guess.
+            Avoid sharing your passwords with others.
+          </p>
+          <b>MAKE IT HARD TO GUESS</b>
+        </article>
+
+        <article class="security-card">
+          <small>02</small>
+          <span>🚫</span>
+          <h3>Avoid Suspicious Links</h3>
+          <p>
+            Do not click unknown links or download files
+            from untrusted websites.
+          </p>
+          <b>THINK BEFORE YOU CLICK</b>
+        </article>
+
+        <article class="security-card">
+          <small>03</small>
+          <span>🔄</span>
+          <h3>Keep Your Software Updated</h3>
+          <p>
+            Install security updates to protect your computer
+            from possible threats.
+          </p>
+          <b>STAY UP TO DATE</b>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LESSON 6 -->
+    <section class="section lesson-section" id="lesson-6">
+      <div class="lesson-heading">
+        <span class="lesson-tag">LESSON 06</span>
+        <span class="heading-emoji">🌐</span>
+        <h2>Internet and Technology</h2>
+        <p>
+          A connected world gives us new ways to learn,
+          communicate, work, and discover.
+        </p>
+      </div>
+
+      <div class="internet-layout">
+
+        <div class="internet-copy">
+          <p>
+            The internet is a worldwide network that connects
+            computers and digital devices. It allows people to
+            communicate, share information, and access different
+            online resources.
+          </p>
+
+          <div class="network-art">
+            <span class="network-core">◎</span>
+            <i class="node node-a">✉</i>
+            <i class="node node-b">▶</i>
+            <i class="node node-c">⌕</i>
+            <i class="node node-d">▣</i>
+            <i class="network-line line-a"></i>
+            <i class="network-line line-b"></i>
+            <i class="network-line line-c"></i>
+            <i class="network-line line-d"></i>
+          </div>
+        </div>
+
+        <div class="internet-uses">
+
+          <article>
+            <span>💬</span>
+            <div>
+              <h3>Communication</h3>
+              <p>Sending emails and chatting with other people.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>📚</span>
+            <div>
+              <h3>Education</h3>
+              <p>Accessing online lessons, tutorials, and research.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>🎮</span>
+            <div>
+              <h3>Entertainment</h3>
+              <p>Watching videos, listening to music, and playing games.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>🔎</span>
+            <div>
+              <h3>Information</h3>
+              <p>Searching for news and useful information.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>🛒</span>
+            <div>
+              <h3>Business</h3>
+              <p>Supporting online shopping and digital transactions.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <aside class="highlight">
+        <span>✦</span>
+        <p>
+          <b>Importance of Internet Technology</b><br>
+          Internet technology makes our daily activities easier
+          and faster. It connects people around the world and
+          provides opportunities for communication, education,
+          and employment.
+        </p>
+      </aside>
+    </section>
+
+    <!-- CLOSING SECTION -->
+    <section class="closing">
+      <span class="eyebrow">THE JOURNEY CONTINUES</span>
+
+      <h2>Stay curious.<br><em>Keep creating.</em></h2>
+
+      <p>
+        Every new skill is another step toward understanding
+        the digital world.
+      </p>
+
+      <a class="button" href="#lesson-overview">
+        Back to lessons ↑
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✦</span>
+      <span>MY <b>COMPUTING JOURNEY</b></span>
+    </a>
+
+    <div class="student">
+      <b>PRECILLA MEDIC L</b>
+      <span>BSCS 1D</span>
+    </div>
+
+    <p>© 2026 My Computing Journey · Made with curiosity.</p>
+
+  </footer>
+
+</body>
+</html>
